@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-09 08:30:10 KST",
+  "_updated_at": "2026-12-10 08:30:12 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -81,23 +81,23 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 120540,
-      "price_max": 397880,
-      "promo_count": 331,
+      "price_min": 130340,
+      "price_max": 406000,
+      "promo_count": 236,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 281,
-          "min": 120540,
-          "max": 397880,
-          "sample": "⚡라스트미닛⚡스위트 - [환불불가] 룸온리 특가"
+          "count": 233,
+          "min": 130340,
+          "max": 406000,
+          "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
         },
         {
-          "ota": "네이버호텔/여기어때",
-          "count": 50,
-          "min": 123000,
-          "max": 246000,
-          "sample": "스위트 [환불불가-라스트미닛 특가]"
+          "ota": "네이버호텔/Agoda",
+          "count": 3,
+          "min": 178608,
+          "max": 290634,
+          "sample": "스탠다드 쿼드(라이브특가★5월)"
         }
       ]
     },
@@ -143,8 +143,23 @@
           "discount_pct": 0
         },
         {
-          "title": "Smart Choice",
-          "period": "예약기간 : 2026.10.17 ~ 2026.12.31",
+          "title": "Lucky New Year",
+          "period": "예약기간 : 2026.12.14 ~ 2027.01.03",
+          "discount_pct": 0
+        },
+        {
+          "title": "Lucky New Year",
+          "period": "예약기간 : 2026.12.14 ~ 2027.01.03",
+          "discount_pct": 0
+        },
+        {
+          "title": "Lucky New Year",
+          "period": "예약기간 : 2026.12.14 ~ 2027.01.03",
+          "discount_pct": 0
+        },
+        {
+          "title": "Lucky New Year",
+          "period": "예약기간 : 2026.12.14 ~ 2027.01.03",
           "discount_pct": 0
         },
         {
@@ -155,21 +170,6 @@
         {
           "title": "Smart Choice",
           "period": "예약기간 : 2026.10.17 ~ 2026.12.31",
-          "discount_pct": 0
-        },
-        {
-          "title": "Dear My Kids",
-          "period": "예약기간 : 2026.11.01 ~ 2027.02.28",
-          "discount_pct": 0
-        },
-        {
-          "title": "Dear My Kids",
-          "period": "예약기간 : 2026.11.01 ~ 2027.02.28",
-          "discount_pct": 0
-        },
-        {
-          "title": "Dear My Kids",
-          "period": "예약기간 : 2026.11.01 ~ 2027.02.28",
           "discount_pct": 0
         }
       ]
@@ -232,21 +232,21 @@
         }
       ],
       "price_min": 254725,
-      "price_max": 1388522,
-      "promo_count": 132,
+      "price_max": 1392360,
+      "promo_count": 96,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 80,
+          "count": 57,
           "min": 254725,
           "max": 969450,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 52,
+          "count": 39,
           "min": 270379,
-          "max": 1388522,
+          "max": 1392360,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★ [체크인]15:0"
         }
       ]
@@ -254,14 +254,19 @@
     {
       "brand": "켄싱턴리조트",
       "region": "south",
-      "title": "YES, KIDS",
-      "period": "2026. 12. 03 ~ 2027. 06. 30",
-      "discount_pct": 0,
+      "title": "켄싱턴리조트 지리산하동 [주중 한정 특가] 해피 윈터 딜",
+      "period": "2027.01.03 ~ 2027.02.25",
+      "discount_pct": 20,
       "channel": "켄싱턴리조트 공식 홈페이지",
-      "detail": "환영합니다! 여기는 365일 예스 키즈존입니다. 우리 아이들이 가장 환영받는 켄싱턴에서 키즈 프렌들리 서비스로 편안한 여행을 떠나보세요. · 외 스페셜 모먼트 · 켄싱턴호텔 평창 Bed & Breakfast 등 5개",
+      "detail": "겨울 한정, 놓치면 아쉬운 특별 혜택! 객실 1박(1만원 할인) + 온천호텔사우나 20% 할인권 + 하동 케이블카 할인권 + (월-목) 투숙 시 레이트체크아웃 12시 · 외 YES, KIDS · 스페셜 모먼트 등 5개",
       "link": "https://www.kensington.co.kr/promotion",
       "campaign_count": 5,
       "campaigns": [
+        {
+          "title": "켄싱턴리조트 지리산하동 [주중 한정 특가] 해피 윈터 딜",
+          "period": "2027.01.03 ~ 2027.02.25",
+          "discount_pct": 20
+        },
         {
           "title": "YES, KIDS",
           "period": "2026. 12. 03 ~ 2027. 06. 30",
@@ -278,11 +283,6 @@
           "discount_pct": 0
         },
         {
-          "title": "켄싱턴호텔 설악 [12월 한정] 겨울 특가★",
-          "period": "2026.12.07 ~ 2027.01.31",
-          "discount_pct": 0
-        },
-        {
           "title": "켄싱턴리조트 제주중문 제주살이 낭만찾기",
           "period": "2026.05.01 ~ 2027.03.31",
           "discount_pct": 0
@@ -290,25 +290,25 @@
       ],
       "price_min": 117502,
       "price_max": 681712,
-      "promo_count": 733,
+      "promo_count": 664,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 323,
+          "count": 249,
           "min": 117502,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 238,
+          "count": 240,
           "min": 127268,
           "max": 637993,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         },
         {
           "ota": "네이버호텔/Booking.com",
-          "count": 172,
+          "count": 175,
           "min": 255575,
           "max": 681712,
           "sample": "프리미어 로잔 룸 - 26평, 정원 전망"
