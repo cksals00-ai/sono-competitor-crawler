@@ -192,9 +192,12 @@ def _load_channel_data(json_path: str = "channel_sales_data.json") -> dict:
         return {}
 
 
-def load_previous_df(export_dir: str) -> pd.DataFrame:
-    """어제 날짜 CSV 로드 (가격 변동 계산용). 없으면 빈 DataFrame 반환."""
-    yesterday = (datetime.today() - timedelta(days=1)).strftime("%Y%m%d")
+def load_previous_df(export_dir: str, base_date: str = None) -> pd.DataFrame:
+    """전날 CSV 로드 (가격 변동 계산용). 없으면 빈 DataFrame 반환.
+    base_date(YYYYMMDD)를 주면 그 날의 전날, 없으면 오늘의 전날.
+    (밤 수집이 자정을 넘겨도 run_phased 가 실행 기준일을 넘겨 같은 비교를 유지한다)"""
+    base = datetime.strptime(base_date, "%Y%m%d") if base_date else datetime.today()
+    yesterday = (base - timedelta(days=1)).strftime("%Y%m%d")
     csv_path = Path(export_dir) / f"sono_competitor_prices_{yesterday}.csv"
     if csv_path.exists():
         try:
@@ -1205,14 +1208,10 @@ def _render_property_card(
     region_str   = prop.get("region", "")
     region_label = _get_display_region(prop)
     competitors  = prop.get("competitors", [])
-    own_urls     = prop.get("own_urls", {})
-    has_own      = any([
-        own_urls.get("yanolja_url", ""),
-        own_urls.get("yeogiuh_url", ""),
-        own_urls.get("agoda_url", ""),
-        own_urls.get("naver_id", ""),
-        own_urls.get("tripcom_hotel_id", 0),
-    ])
+    own_urls     = prop.get("own_urls") or {}
+    # own_urls 가 있으면 자사 행을 보인다 — 크롤러는 채널 ID가 없어도 네이버에서 사업장 이름으로
+    # 검색해 자사 가격을 모은다(crawler.run_crawl 과 같은 기준).
+    has_own      = bool(own_urls)
     review_summary = review_summary or {}
 
     # 네이버호텔 실제 공개 URL 맵 (크롤링 데이터 기반, config naver_id와 공개 ID가 다름)

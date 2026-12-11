@@ -77,6 +77,46 @@ _tripcom_city_cache: dict = {}
 # 공휴일 API 캐시: year → frozenset of _date objects
 _holiday_cache: dict = {}
 
+# 네이버 이름 검색 캐시(한 번 실행 동안): 검색어 → (hotel_id, 네이버 표시명)
+_naver_id_cache: dict = {}
+
+
+# ---------------------------------------------------------------------------
+# 채널 차단 감지 — 같은 채널에서 요청 실패가 연달아 나오면 그 실행의 남은 요청을 생략
+# ---------------------------------------------------------------------------
+# 요청 실패 = HTTP 오류(403/429/5xx 등)·타임아웃·연결 오류. '객실 없음'·'검색 결과 없음'은
+# 서버가 정상 응답한 것이라 실패로 세지 않는다.
+#  · 정상인 밤(2026-11-25~12-09)의 네이버 요청 실패는 0건 → 연속 20회면 장애나 차단으로 본다.
+#  · 2026-12-10 밤: 네이버가 모든 요청에 500(요청마다 약 10초)을 돌려줘 1,568건이 전부 실패하며
+#    5시간 17분을 썼고, 단계가 자정을 넘겨 결과가 다음 날 CSV로 갈라졌다.
+#  · 야놀자는 2026-11월부터 모든 요청이 403 → 매일 밤 약 55분을 오류에만 썼다.
+# 생략한 칸도 오류 행(error="skipped: …")으로 남겨, 어느 사업장·날짜가 빠졌는지 CSV에서 보이게 한다.
+BLOCK_STREAK_LIMIT = int(os.environ.get("CRAWL_BLOCK_STREAK_LIMIT", "20"))
+_fail_streak: dict = {}   # 채널 → 연속 요청 실패 수
+_blocked: dict = {}       # 채널 → 생략 사유
+
+
+def _note_request(label: str, failed: bool, reason: str = "") -> None:
+    """요청 결과를 기록한다. 연속 실패가 한도에 닿으면 그 채널을 이번 실행에서 막는다."""
+    if not failed:
+        _fail_streak[label] = 0
+        return
+    n = _fail_streak.get(label, 0) + 1
+    _fail_streak[label] = n
+    if n >= BLOCK_STREAK_LIMIT and label not in _blocked:
+        _blocked[label] = f"연속 {n}회 요청 실패({reason[:60]})"
+        logger.error(
+            f"[{label}] 연속 {n}회 요청 실패 — 이번 실행의 남은 {label} 요청은 보내지 않고 "
+            f"오류 행만 남깁니다. 마지막 오류: {reason[:120]}"
+        )
+
+
+def reset_block_state() -> None:
+    """새 실행을 시작할 때 차단 기록과 이름 검색 캐시를 비운다."""
+    _fail_streak.clear()
+    _blocked.clear()
+    _naver_id_cache.clear()
+
 
 # ---------------------------------------------------------------------------
 # 객실 카테고리 매칭 — 3채널(야놀자/네이버/Trip.com) 공통
@@ -175,6 +215,7 @@ def crawl_yanolja(competitor: dict, checkin: str, checkout: str, cfg: dict) -> l
         session.headers.update(HEADERS)
         resp = session.get(url, timeout=cfg["crawl"]["timeout"])
         resp.raise_for_status()
+        _note_request("야놀자", failed=False)
         html = resp.text
 
         rooms = _parse_yanolja_rooms(html)
@@ -206,6 +247,7 @@ def crawl_yanolja(competitor: dict, checkin: str, checkout: str, cfg: dict) -> l
 
     except requests.RequestException as e:
         logger.error(f"[야놀자] {competitor['name']} 요청 실패: {e}")
+        _note_request("야놀자", failed=True, reason=str(e))
         records.append(_make_record(competitor, "야놀자", checkin, checkout, url, error=str(e)[:100]))
 
     return records
@@ -984,13 +1026,24 @@ def _naver_find_hotel_id(sess: requests.Session, name: str, cfg: dict) -> tuple:
     return items[0]["id"], items[0]["title"]
 
 
+def _naver_title_matches(query: str, title: str) -> bool:
+    """검색어의 낱말이 모두 네이버 표시명에 들어 있으면 True (띄어쓰기·기호 무시)."""
+    def norm(s: str) -> str:
+        return re.sub(r"[\s&·()\[\]\-_/.,]", "", s or "").lower()
+    t = norm(title)
+    words = [norm(w) for w in (query or "").split()]
+    return bool(t) and all(w in t for w in words if w)
+
+
 def crawl_naver(competitor: dict, checkin: str, checkout: str, cfg: dict) -> list:
     """
     네이버 호텔(hotels.naver.com) 경쟁사 가격 크롤링.
     requests + hermes-hotel-svc-api.naver.com GraphQL API 사용.
 
     competitor dict 선택 키:
-      naver_id  — 네이버 내부 숫자 ID (지정 시 검색 생략, 미지정 시 이름으로 검색)
+      naver_id    — 네이버 내부 ID (지정 시 검색 생략, 미지정 시 이름으로 검색)
+      naver_query — 이름 검색에 쓸 검색어 (없으면 name). 표시 이름은 그대로 두고
+                    검색만 네이버 표기에 맞출 때 쓴다.
 
     반환: PriceRecord 리스트
       - roomUsageType == "stay" 인 건만 포함 (대실 제외)
@@ -1001,23 +1054,35 @@ def crawl_naver(competitor: dict, checkin: str, checkout: str, cfg: dict) -> lis
 
     hotel_id   = competitor.get("naver_id", "")
     hotel_name = competitor.get("name", "")
+    query      = (competitor.get("naver_query") or hotel_name).strip()
     naver_url  = "https://hotels.naver.com/"
     records: list = []
 
     try:
         sess = _get_naver_session(cfg)
 
-        # ── 호텔 ID 조회 (config에 없으면 이름 검색) ──────────────────────
+        # ── 호텔 ID 조회 (config에 없으면 이름 검색, 한 실행 동안 한 번만) ──
         if not hotel_id:
-            hotel_id, found_title = _naver_find_hotel_id(sess, hotel_name, cfg)
+            if query in _naver_id_cache:
+                hotel_id, found_title = _naver_id_cache[query]
+            else:
+                hotel_id, found_title = _naver_find_hotel_id(sess, query, cfg)
+                _naver_id_cache[query] = (hotel_id, found_title)
+                # 검색 결과 첫 번째를 쓰므로, 맞는 호텔인지 로그로 확인할 수 있게 남긴다
+                logger.info(f"[네이버호텔] 이름 검색 '{query}' → {hotel_id or '없음'} {found_title}")
+                if hotel_id and not _naver_title_matches(query, found_title):
+                    logger.warning(
+                        f"[네이버호텔] 이름 검색 결과가 검색어와 다를 수 있음: '{query}' → "
+                        f"'{found_title}' ({hotel_id}) — 맞지 않으면 config 에 naver_id 나 naver_query 를 넣으세요"
+                    )
             if not hotel_id:
-                logger.warning(f"[네이버호텔] {hotel_name}: 검색 결과 없음")
+                _note_request("네이버호텔", failed=False)
+                logger.warning(f"[네이버호텔] {hotel_name}: 검색 결과 없음 (검색어 '{query}')")
                 records.append(_make_record(
                     competitor, "네이버호텔", checkin, checkout,
                     naver_url, error="hotel_not_found",
                 ))
                 return records
-            logger.debug(f"[네이버호텔] '{hotel_name}' → id={hotel_id} ({found_title})")
 
         # ── 객실 요금 조회 ──────────────────────────────────────────────────
         payload = {
@@ -1039,6 +1104,7 @@ def crawl_naver(competitor: dict, checkin: str, checkout: str, cfg: dict) -> lis
         if "errors" in data:
             err_msg = (data["errors"][0] or {}).get("message", "unknown")
             logger.error(f"[네이버호텔] {hotel_name} GraphQL 오류: {err_msg}")
+            _note_request("네이버호텔", failed=True, reason=f"GraphQL 오류: {err_msg}")
             # 세션 만료 가능성 → 초기화 후 재시도 없이 기록만
             if err_msg in ("UNAUTHORIZED", "UNAUTHENTICATED"):
                 _naver_session = None
@@ -1048,6 +1114,7 @@ def crawl_naver(competitor: dict, checkin: str, checkout: str, cfg: dict) -> lis
             ))
             return records
 
+        _note_request("네이버호텔", failed=False)
         result   = (data.get("data") or {}).get("domesticHotelRates") or {}
         rates    = result.get("rates") or []
         n_hotel_id = result.get("nHotelId") or hotel_id
@@ -1115,6 +1182,7 @@ def crawl_naver(competitor: dict, checkin: str, checkout: str, cfg: dict) -> lis
 
     except requests.RequestException as e:
         logger.error(f"[네이버호텔] {hotel_name} 요청 실패: {e}")
+        _note_request("네이버호텔", failed=True, reason=str(e))
         records.append(_make_record(
             competitor, "네이버호텔", checkin, checkout,
             naver_url, error=str(e)[:100],
@@ -2218,6 +2286,37 @@ def run_crawl(
         crawlers = all_crawlers
 
     properties = cfg["properties"][:1] if test_mode else cfg["properties"]
+    reset_block_state()
+
+    # 채널별로 호텔에 수집 주소가 있어야 하는 키. 네이버호텔은 이름 검색이 있어 늘 대상.
+    channel_key = {"야놀자": "yanolja_url", "Trip.com": "tripcom_hotel_id"}
+
+    def _crawl_cell(crawl_fn, label, entry, checkin, checkout, prop, is_own) -> bool:
+        """한 칸(채널 × 호텔 × 체크인)을 수집해 all_records 에 더한다.
+        실제로 요청을 보냈으면 True — 호출한 쪽이 그때만 request_delay 만큼 쉰다."""
+        key = channel_key.get(label)
+        if key and not entry.get(key):
+            return False  # 이 채널 주소가 없는 호텔(원래도 빈 결과) — 대기도 생략
+        if label in _blocked:
+            # 이번 실행에서 막힌 채널: 요청 없이 '건너뜀' 오류 행만 남긴다
+            url = {"야놀자": entry.get("yanolja_url", ""), "네이버호텔": "https://hotels.naver.com/"}.get(label, "")
+            records = [_make_record(entry, label, checkin, checkout, url,
+                                    error=f"skipped: {_blocked[label]}")]
+            sent = False
+        else:
+            try:
+                records = crawl_fn(entry, checkin, checkout, cfg)
+            except Exception as e:
+                logger.error(f"[{label}]{'[자사]' if is_own else ''} {entry['name']} {checkin} 오류: {e}")
+                records = []
+            sent = True
+        for r in records:
+            r.property_name = prop["name"]
+            r.property_id   = prop["id"]
+            if is_own:
+                r.is_own = True
+        all_records.extend(records)
+        return sent
 
     try:
         for prop in properties:
@@ -2225,28 +2324,23 @@ def run_crawl(
             logger.info(f"=== [{prop['name']}] 크롤링 시작 (체크인 {len(prop_pairs)}일) ===")
 
             # ── 자사 가격 수집 ──────────────────────────────────────────────
-            own_urls = prop.get("own_urls", {})
-            if any(own_urls.get(k, "") for k in ("yanolja_url", "naver_id", "tripcom_hotel_id")):
+            # own_urls 가 있으면 수집한다. 채널 ID가 하나도 없어도 네이버는 사업장 이름으로
+            # 검색해 수집한다(새로 넣은 사업장처럼 ID를 아직 모를 때).
+            own_urls = prop.get("own_urls") or {}
+            if own_urls:
                 own_entry = {
                     "name":               prop["name"],
                     "yanolja_url":        own_urls.get("yanolja_url", ""),
                     "naver_id":           own_urls.get("naver_id", ""),
+                    "naver_query":        own_urls.get("naver_query", ""),
                     "tripcom_hotel_id":   own_urls.get("tripcom_hotel_id", 0),
                     "tripcom_city_id":    own_urls.get("tripcom_city_id", 0),
                 }
                 logger.info(f"  [자사] {prop['name']}")
                 for checkin, checkout in prop_pairs:
                     for crawl_fn, label in crawlers:
-                        try:
-                            records = crawl_fn(own_entry, checkin, checkout, cfg)
-                            for r in records:
-                                r.property_name = prop["name"]
-                                r.property_id   = prop["id"]
-                                r.is_own        = True
-                            all_records.extend(records)
-                        except Exception as e:
-                            logger.error(f"[{label}][자사] {prop['name']} {checkin} 오류: {e}")
-                        time.sleep(delay)
+                        if _crawl_cell(crawl_fn, label, own_entry, checkin, checkout, prop, True):
+                            time.sleep(delay)
 
             # ── 경쟁사 가격 수집 ────────────────────────────────────────────
             competitors = prop["competitors"][:1] if test_mode else prop["competitors"]
@@ -2254,18 +2348,14 @@ def run_crawl(
                 logger.info(f"  경쟁사: {competitor['name']}")
                 for checkin, checkout in prop_pairs:
                     for crawl_fn, label in crawlers:
-                        try:
-                            records = crawl_fn(competitor, checkin, checkout, cfg)
-                            for r in records:
-                                r.property_name = prop["name"]
-                                r.property_id   = prop["id"]
-                            all_records.extend(records)
-                        except Exception as e:
-                            logger.error(f"[{label}] {competitor['name']} {checkin} 오류: {e}")
-                        time.sleep(delay)
+                        if _crawl_cell(crawl_fn, label, competitor, checkin, checkout, prop, False):
+                            time.sleep(delay)
 
     finally:
         close_driver()
+
+    if _blocked:
+        logger.error(f"이번 실행에서 막힌 채널: {_blocked}")
 
     # 객실명 키워드로 프로모션 감지 (야놀자 "[오픈런]", "★특가★" 등 Booking.com "Limited-time")
     _PROMO_KW = {"오픈런", "★특가★", "특가", "할인", "Limited-time", "genius", "Genius"}

@@ -54,6 +54,22 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+# ── 실행 기준일 ───────────────────────────────────────────────────────────────
+# 프로세스를 시작할 때 한 번만 정해, 모든 단계가 같은 날짜 CSV 하나에 쓰게 한다.
+# (2026-12-10 밤: 19:00 시작 → 네이버 단계가 자정을 넘겨 끝나면서 네이버·Trip.com 결과가
+#  20261211 파일로 가고, 20261210 파일은 야놀자 1,392행에서 멈췄다.)
+# 지난 날짜 파일을 이어서 채우려면 CRAWL_RUN_DATE=YYYYMMDD 로 지정한다.
+def _resolve_run_date() -> str:
+    v = os.environ.get("CRAWL_RUN_DATE", "").strip()
+    if v:
+        datetime.strptime(v, "%Y%m%d")  # 형식이 틀리면 여기서 멈춘다
+        return v
+    return datetime.today().strftime("%Y%m%d")
+
+
+RUN_DATE = _resolve_run_date()
+
 # ── OTA 단계 정의 ─────────────────────────────────────────────────────────────
 PHASES = {
     0: {
@@ -86,12 +102,11 @@ PHASES = {
 # ── 헬퍼 함수 ─────────────────────────────────────────────────────────────────
 
 def _today_csv_path() -> Path:
-    """오늘 날짜 CSV 경로 반환."""
+    """이번 실행의 CSV 경로 반환 (실행 기준일 RUN_DATE)."""
     with open("config.yaml", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     export_dir = Path(cfg["output"]["export_dir"])
-    today = datetime.today().strftime("%Y%m%d")
-    csv_name = cfg["output"]["csv_filename"].format(date=today)
+    csv_name = cfg["output"]["csv_filename"].format(date=RUN_DATE)
     return export_dir / csv_name
 
 
@@ -137,8 +152,11 @@ def _merge_and_save(new_df: pd.DataFrame, ota_filter: list) -> pd.DataFrame:
     ota_col = "ota" if "ota" in existing.columns else ("OTA" if "OTA" in existing.columns else None)
 
     if not existing.empty and ota_col and ota_filter:
-        # 이번 단계 OTA 데이터는 새 결과로 덮어씀
-        existing = existing[~existing[ota_col].isin(ota_filter)]
+        # 이번 단계 OTA 데이터는 새 결과로 덮어씀.
+        # 네이버 행은 OTA 가 '네이버호텔/Agoda'처럼 '/' 뒤에 판매처가 붙으므로 앞부분(채널)으로 비교한다
+        # (전에는 정확히 '네이버호텔'인 오류 행만 지워져, 같은 날 다시 돌리면 정상 행이 중복됐다).
+        channel = existing[ota_col].astype(str).str.split("/").str[0]
+        existing = existing[~channel.isin(ota_filter)]
         logger.info(f"기존 CSV에서 {ota_filter} 행 제거 후 새 데이터 병합")
 
     # 양쪽 모두 영어 컬럼으로 통일된 상태에서 수직 concat
@@ -149,9 +167,8 @@ def _merge_and_save(new_df: pd.DataFrame, ota_filter: list) -> pd.DataFrame:
     out_cfg = load_output_config()
     export_dir = Path(out_cfg["export_dir"])
     export_dir.mkdir(parents=True, exist_ok=True)
-    today = datetime.today().strftime("%Y%m%d")
 
-    csv_name = out_cfg["csv_filename"].format(date=today)
+    csv_name = out_cfg["csv_filename"].format(date=RUN_DATE)
 
     _save_csv(combined, export_dir / csv_name)
     logger.info(f"병합 저장 완료: {export_dir / csv_name} ({len(combined)} 행)")
@@ -165,7 +182,7 @@ def _generate_dashboard(combined_df: pd.DataFrame):
     with open("config.yaml", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     export_dir = cfg.get("output", {}).get("export_dir", "./exports")
-    prev_df = load_previous_df(export_dir)
+    prev_df = load_previous_df(export_dir, base_date=RUN_DATE)
     golf_df = load_golf_df(export_dir)
     out = generate_dashboard(combined_df, "dashboard/index.html", prev_df=prev_df, golf_df=golf_df)
     logger.info(f"대시보드 생성: {out}")
@@ -196,7 +213,7 @@ def _copy_to_icloud(dashboard_path: str):
 def _git_push(phase_label: str):
     """docs/index.html + exports/ CSV를 git add/commit/push"""
     today = datetime.now().strftime("%Y-%m-%d %H:%M")
-    today_date = datetime.today().strftime("%Y%m%d")
+    today_date = RUN_DATE
 
     # 스테이징할 파일 목록
     files_to_add = [
@@ -323,8 +340,7 @@ def run_phase(phase_num: int, temp_output: bool = False):
 
     if temp_output:
         # 병렬 실행용: 경합 없이 phase별 임시 CSV에 저장
-        today = datetime.today().strftime("%Y%m%d")
-        temp_path = Path(f"exports/temp_phase{phase_num}_{today}.csv")
+        temp_path = Path(f"exports/temp_phase{phase_num}_{RUN_DATE}.csv")
         temp_path.parent.mkdir(parents=True, exist_ok=True)
 
         # 2단계(Agoda) 오류건 재시도
@@ -391,8 +407,7 @@ def main():
                 from export_powerbi import load_output_config
                 out_cfg = load_output_config()
                 export_dir = Path(out_cfg["export_dir"])
-                today = datetime.today().strftime("%Y%m%d")
-                csv_name = out_cfg["csv_filename"].format(date=today)
+                csv_name = out_cfg["csv_filename"].format(date=RUN_DATE)
                 csv_path = export_dir / csv_name
                 if csv_path.exists():
                     from dashboard_generator import _normalize_columns
