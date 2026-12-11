@@ -2286,6 +2286,9 @@ def run_crawl(
         crawlers = all_crawlers
 
     properties = cfg["properties"][:1] if test_mode else cfg["properties"]
+    # crawl_priority 가 큰 사업장부터 수집한다(같으면 config 순서 그대로). config 의 배치(=대시보드
+    # 표시 순서)는 두고, 급히 필요한 사업장만 각 단계 맨 앞에서 먼저 채우는 용도.
+    properties = sorted(properties, key=lambda p: -int(p.get("crawl_priority") or 0))
     reset_block_state()
 
     # 채널별로 호텔에 수집 주소가 있어야 하는 키. 네이버호텔은 이름 검색이 있어 늘 대상.

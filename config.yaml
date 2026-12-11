@@ -9,6 +9,7 @@
 #   네이버호텔: naver_id (hotels.naver.com 내부 숫자 ID, 빈 문자열 = 이름 검색)
 #              naver_query (선택: 이름 검색어. 없으면 name — 표시 이름은 두고 검색만 바꿀 때)
 #   own_urls 가 있으면 자사 가격도 수집 — 채널 ID가 모두 비어 있어도 네이버 이름 검색으로 수집
+#   crawl_priority (선택: 숫자가 큰 사업장을 각 단계 맨 앞에서 수집. 없으면 config 순서)
 #   Trip.com: tripcom_hotel_id (0 = 미등록), tripcom_city_id (0 = 도시페이지 없음)
 # 제거된 채널: 여기어때·Agoda(Selenium 대부분 실패), 자사홈(로그인 미설정)
 #
@@ -639,6 +640,9 @@ properties:
   id: solbeach_yangyang
   display_region: 한국중부
   region: 강원도 양양군
+  # 2026-12-11 요청: 동종사 대시보드 '양양' 권역이 르네블루로만 잡혀 쏠비치 양양을 먼저 채움.
+  # crawl_priority 가 큰 사업장을 각 단계 맨 앞에서 수집한다(없으면 0 = config 순서).
+  crawl_priority: 1
   competitors:
   - name: 브리드호텔 양양
     yanolja_url: ''
