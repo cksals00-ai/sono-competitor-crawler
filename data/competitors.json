@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-16 08:30:07 KST",
+  "_updated_at": "2026-12-17 08:30:09 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -11,9 +11,9 @@
       "period": "2026.12.07 - 2027.02.22",
       "discount_pct": 42,
       "channel": "한화리조트 공식 홈페이지",
-      "detail": "6박 이상 최대 42% 할인 · 외 전복 정식 Breakfast · 한라산장 겨울 트레킹 프로모션 등 13개",
+      "detail": "6박 이상 최대 42% 할인 · 외 한라산장(山莊): 사려니숲길 탐방 · 전복 정식 Breakfast 등 14개",
       "link": "https://www.hanwharesort.co.kr/irsweb/resort3/event/package_list.do",
-      "campaign_count": 13,
+      "campaign_count": 14,
       "campaigns": [
         {
           "title": "제주 겨울 롱스테이케이션",
@@ -21,12 +21,17 @@
           "discount_pct": 42
         },
         {
+          "title": "한라산장(山莊): 사려니숲길 탐방",
+          "period": "2026.11.23 - 2027.02.21",
+          "discount_pct": 0
+        },
+        {
           "title": "전복 정식 Breakfast",
           "period": "2026.12.01 - 2027.02.28",
           "discount_pct": 0
         },
         {
-          "title": "한라산장 겨울 트레킹 프로모션",
+          "title": "한라산장(山莊): 백록담 여정",
           "period": "2026.11.23 - 2027.02.21",
           "discount_pct": 0
         },
@@ -82,22 +87,22 @@
         }
       ],
       "price_min": 130340,
-      "price_max": 406000,
-      "promo_count": 364,
+      "price_max": 393499,
+      "promo_count": 261,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 361,
+          "count": 249,
           "min": 130340,
-          "max": 406000,
+          "max": 352800,
           "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
         },
         {
           "ota": "네이버호텔/Agoda",
-          "count": 3,
-          "min": 197055,
-          "max": 281489,
-          "sample": "담톤 디럭스 베드([깜짝특가★])"
+          "count": 12,
+          "min": 175637,
+          "max": 393499,
+          "sample": "스탠다드 쿼드(라이브특가★5월)"
         }
       ]
     },
@@ -154,12 +159,12 @@
         },
         {
           "title": "Dear My Kids",
-          "period": "예약기간 : 2026.11.01 ~ 2027.02.28",
+          "period": "예약기간 : 2026.11.01 ~ 2027.03.31",
           "discount_pct": 0
         },
         {
           "title": "Dear My Kids",
-          "period": "예약기간 : 2026.11.01 ~ 2027.02.28",
+          "period": "예약기간 : 2026.11.01 ~ 2027.03.31",
           "discount_pct": 0
         },
         {
@@ -173,22 +178,22 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 156640,
-      "price_max": 887454,
-      "promo_count": 124,
+      "price_min": 191644,
+      "price_max": 887000,
+      "promo_count": 134,
       "ota_promos": [
         {
           "ota": "네이버호텔/Trip.com",
-          "count": 112,
-          "min": 156640,
-          "max": 887454,
-          "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 디럭스 패밀리 트"
+          "count": 120,
+          "min": 191644,
+          "max": 887000,
+          "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 디럭스 더블룸"
         },
         {
           "ota": "네이버호텔/야놀자",
-          "count": 12,
-          "min": 218700,
-          "max": 587800,
+          "count": 14,
+          "min": 228000,
+          "max": 660500,
           "sample": "디럭스 더블 (초강력특가 ★)"
         }
       ]
@@ -250,21 +255,21 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 283900,
+      "price_min": 281300,
       "price_max": 969450,
-      "promo_count": 140,
+      "promo_count": 145,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 80,
-          "min": 283900,
+          "count": 85,
+          "min": 281300,
           "max": 969450,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
           "count": 60,
-          "min": 301346,
+          "min": 298586,
           "max": 599958,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가 [체크인"
         }
@@ -307,43 +312,43 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 117502,
-      "price_max": 681712,
-      "promo_count": 725,
+      "price_min": 119900,
+      "price_max": 659900,
+      "promo_count": 826,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 274,
-          "min": 117502,
+          "count": 298,
+          "min": 119900,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
-          "ota": "네이버호텔/Booking.com",
-          "count": 185,
-          "min": 179900,
-          "max": 681712,
-          "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
-        },
-        {
           "ota": "네이버호텔/Trip.com",
-          "count": 152,
+          "count": 220,
           "min": 242760,
           "max": 659900,
           "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 프리미엄 로잔 -"
         },
         {
+          "ota": "네이버호텔/Booking.com",
+          "count": 200,
+          "min": 179900,
+          "max": 651638,
+          "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
+        },
+        {
           "ota": "Trip.com",
           "count": 60,
-          "min": 222712,
-          "max": 222712,
+          "min": 223923,
+          "max": 223923,
           "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 프리미엄 로잔"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 54,
+          "count": 48,
           "min": 127268,
-          "max": 570398,
+          "max": 403245,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         }
       ]
