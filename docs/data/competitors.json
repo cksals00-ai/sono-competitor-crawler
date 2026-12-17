@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-17 08:30:09 KST",
+  "_updated_at": "2026-12-18 08:30:12 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -87,22 +87,22 @@
         }
       ],
       "price_min": 130340,
-      "price_max": 393499,
-      "promo_count": 261,
+      "price_max": 406000,
+      "promo_count": 318,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 249,
+          "count": 312,
           "min": 130340,
-          "max": 352800,
+          "max": 406000,
           "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
         },
         {
           "ota": "네이버호텔/Agoda",
-          "count": 12,
-          "min": 175637,
-          "max": 393499,
-          "sample": "스탠다드 쿼드(라이브특가★5월)"
+          "count": 6,
+          "min": 196775,
+          "max": 392345,
+          "sample": "담톤 디럭스 베드([깜짝특가★])"
         }
       ]
     },
@@ -178,22 +178,22 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 191644,
-      "price_max": 887000,
-      "promo_count": 134,
+      "price_min": 203622,
+      "price_max": 837000,
+      "promo_count": 144,
       "ota_promos": [
         {
           "ota": "네이버호텔/Trip.com",
-          "count": 120,
-          "min": 191644,
-          "max": 887000,
+          "count": 126,
+          "min": 203622,
+          "max": 837000,
           "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 디럭스 더블룸"
         },
         {
           "ota": "네이버호텔/야놀자",
-          "count": 14,
+          "count": 18,
           "min": 228000,
-          "max": 660500,
+          "max": 660085,
           "sample": "디럭스 더블 (초강력특가 ★)"
         }
       ]
@@ -255,22 +255,22 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 281300,
+      "price_min": 199000,
       "price_max": 969450,
       "promo_count": 145,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
           "count": 85,
-          "min": 281300,
+          "min": 199000,
           "max": 969450,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
           "count": 60,
-          "min": 298586,
-          "max": 599958,
+          "min": 258617,
+          "max": 695534,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가 [체크인"
         }
       ]
@@ -302,7 +302,7 @@
           "discount_pct": 0
         },
         {
-          "title": "켄싱턴호텔 평창 켄싱턴데이",
+          "title": "켄싱턴리조트 가평 켄싱턴데이",
           "period": "2027.01.01 ~ 2027.03.31",
           "discount_pct": 0
         },
@@ -314,41 +314,41 @@
       ],
       "price_min": 119900,
       "price_max": 659900,
-      "promo_count": 826,
+      "promo_count": 903,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 298,
+          "count": 302,
           "min": 119900,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
           "ota": "네이버호텔/Trip.com",
-          "count": 220,
+          "count": 256,
           "min": 242760,
           "max": 659900,
           "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 프리미엄 로잔 -"
         },
         {
           "ota": "네이버호텔/Booking.com",
-          "count": 200,
+          "count": 246,
           "min": 179900,
           "max": 651638,
           "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
         },
         {
           "ota": "Trip.com",
-          "count": 60,
-          "min": 223923,
-          "max": 223923,
+          "count": 59,
+          "min": 223024,
+          "max": 223024,
           "sample": "♥트립닷컴 페이 결제 시 20% 추가 할인♥ 프리미엄 로잔"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 48,
+          "count": 40,
           "min": 127268,
-          "max": 403245,
+          "max": 570398,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         }
       ]
