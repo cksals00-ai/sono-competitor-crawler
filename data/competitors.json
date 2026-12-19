@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-19 08:30:11 KST",
+  "_updated_at": "2026-12-20 08:30:10 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -103,21 +103,21 @@
       ],
       "price_min": 130340,
       "price_max": 406000,
-      "promo_count": 291,
+      "promo_count": 199,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 281,
+          "count": 195,
           "min": 130340,
           "max": 406000,
           "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
         },
         {
           "ota": "네이버호텔/Agoda",
-          "count": 10,
-          "min": 178033,
-          "max": 389058,
-          "sample": "스탠다드 쿼드(라이브특가★5월)"
+          "count": 4,
+          "min": 196372,
+          "max": 389891,
+          "sample": "담톤 디럭스 베드([깜짝특가★])"
         }
       ]
     },
@@ -193,16 +193,16 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 228000,
-      "price_max": 641170,
-      "promo_count": 18,
+      "price_min": 226980,
+      "price_max": 620800,
+      "promo_count": 19,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 18,
-          "min": 228000,
-          "max": 641170,
-          "sample": "디럭스 더블 (초강력특가 ★)"
+          "count": 19,
+          "min": 226980,
+          "max": 620800,
+          "sample": "디럭스 패밀리 트윈(초강력특가 ★)"
         }
       ]
     },
@@ -263,22 +263,22 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 302200,
-      "price_max": 1029023,
-      "promo_count": 140,
+      "price_min": 239000,
+      "price_max": 969450,
+      "promo_count": 110,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 75,
-          "min": 302200,
+          "count": 60,
+          "min": 239000,
           "max": 969450,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 65,
-          "min": 320771,
-          "max": 1029023,
+          "count": 50,
+          "min": 270670,
+          "max": 831886,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가 [체크인"
         }
       ]
@@ -322,27 +322,27 @@
       ],
       "price_min": 119900,
       "price_max": 651638,
-      "promo_count": 666,
+      "promo_count": 628,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 374,
+          "count": 352,
           "min": 119900,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
           "ota": "네이버호텔/Booking.com",
-          "count": 220,
+          "count": 208,
           "min": 179900,
           "max": 651638,
           "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 72,
+          "count": 68,
           "min": 127268,
-          "max": 403245,
+          "max": 570398,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         }
       ]
