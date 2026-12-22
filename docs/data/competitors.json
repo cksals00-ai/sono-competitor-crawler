@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-22 08:30:14 KST",
+  "_updated_at": "2026-12-23 08:31:16 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -102,21 +102,21 @@
         }
       ],
       "price_min": 130340,
-      "price_max": 406000,
-      "promo_count": 323,
+      "price_max": 397880,
+      "promo_count": 336,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 317,
+          "count": 324,
           "min": 130340,
-          "max": 406000,
+          "max": 397880,
           "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
         },
         {
           "ota": "네이버호텔/Agoda",
-          "count": 6,
-          "min": 179447,
-          "max": 384395,
+          "count": 12,
+          "min": 177729,
+          "max": 391398,
           "sample": "스탠다드 쿼드(라이브특가★5월)"
         }
       ]
@@ -168,6 +168,11 @@
           "discount_pct": 0
         },
         {
+          "title": "72 Hour Day",
+          "period": "예약기간 : 2026.12.23 ~ 2026.12.25",
+          "discount_pct": 0
+        },
+        {
           "title": "놀멍쉬멍",
           "period": "예약기간 : 2026.11.26 ~ 2027.06.30",
           "discount_pct": 0
@@ -186,22 +191,17 @@
           "title": "Tasty Holiday",
           "period": "예약기간 : 2026.11.01 ~ 2027.03.31",
           "discount_pct": 0
-        },
-        {
-          "title": "Tasty Holiday",
-          "period": "예약기간 : 2026.11.01 ~ 2027.03.31",
-          "discount_pct": 0
         }
       ],
       "price_min": 219900,
-      "price_max": 541648,
-      "promo_count": 18,
+      "price_max": 525500,
+      "promo_count": 16,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 18,
+          "count": 16,
           "min": 219900,
-          "max": 541648,
+          "max": 525500,
           "sample": "디럭스 더블 (초강력특가 ★)"
         }
       ]
@@ -209,14 +209,29 @@
     {
       "brand": "하이원리조트",
       "region": "central",
-      "title": "크리스마스 럭키 룰렛 이벤트",
-      "period": "2026-12-24~2026-12-26",
+      "title": "정태영삼 지역특산품점 크리스마스 행사 안내",
+      "period": "2026-12-25~2026-12-27",
       "discount_pct": 0,
       "channel": "하이원리조트 공식 홈페이지",
-      "detail": "하이원 스키장 오픈 20주년 기념~!! · 외 하이원 모바일 앱 개편 안내 · 최초 및 장기 미방문 고객 방문 환영 프로모션 등 9개",
+      "detail": "정태영삼 지역특산품점 크리스마스 행사 안내 · 외 [그랜드테이블] Winter Special Buffet · 하이원프리미엄스토어 송년 고객 감사 행사 등 9개",
       "link": "https://high1.com/www/eventList.do?key=596&searchSe=프로모션",
       "campaign_count": 9,
       "campaigns": [
+        {
+          "title": "정태영삼 지역특산품점 크리스마스 행사 안내",
+          "period": "2026-12-25~2026-12-27",
+          "discount_pct": 0
+        },
+        {
+          "title": "[그랜드테이블] Winter Special Buffet",
+          "period": "2026-12-17~2027-02-08",
+          "discount_pct": 0
+        },
+        {
+          "title": "하이원프리미엄스토어 송년 고객 감사 행사",
+          "period": "2026-12-25~2026-12-31",
+          "discount_pct": 0
+        },
         {
           "title": "크리스마스 럭키 룰렛 이벤트",
           "period": "2026-12-24~2026-12-26",
@@ -246,39 +261,24 @@
           "title": "수능 끝!! 설(雪)레는 여행 시작",
           "period": "2026-11-19~2026-12-31",
           "discount_pct": 0
-        },
-        {
-          "title": "하이원 스키장 개장 20주년",
-          "period": "2026-11-10~2027-03-01",
-          "discount_pct": 0
-        },
-        {
-          "title": "추석 연휴기간 즐길거리 안내",
-          "period": "상시",
-          "discount_pct": 0
-        },
-        {
-          "title": "영수증 할인이벤트",
-          "period": "2026-07-28~2026-12-31",
-          "discount_pct": 0
         }
       ],
-      "price_min": 188700,
-      "price_max": 969450,
-      "promo_count": 120,
+      "price_min": 159000,
+      "price_max": 998800,
+      "promo_count": 115,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 70,
-          "min": 188700,
+          "count": 65,
+          "min": 159000,
           "max": 969450,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
           "count": 50,
-          "min": 214866,
-          "max": 599958,
+          "min": 168771,
+          "max": 998800,
           "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가 [체크인"
         }
       ]
@@ -290,7 +290,7 @@
       "period": "2027. 01. 01 ~ 2027. 03. 31",
       "discount_pct": 0,
       "channel": "켄싱턴리조트 공식 홈페이지",
-      "detail": "양띠 해를 맞아 더 풍성하게 준비한 새해 첫 켄싱턴 축제 · 외 2027 Korea Grand Sale · 켄싱턴리조트 설악밸리 디어 마이 펫 등 5개",
+      "detail": "양띠 해를 맞아 더 풍성하게 준비한 새해 첫 켄싱턴 축제 · 외 2027 Korea Grand Sale · 켄싱턴리조트 가평 송어 축제 등 5개",
       "link": "https://www.kensington.co.kr/promotion",
       "campaign_count": 5,
       "campaigns": [
@@ -305,13 +305,13 @@
           "discount_pct": 0
         },
         {
-          "title": "켄싱턴리조트 설악밸리 디어 마이 펫",
-          "period": "2027.01.04 ~ 2027.04.30",
+          "title": "켄싱턴리조트 가평 송어 축제",
+          "period": "2027.01.10 ~ 2027.02.28",
           "discount_pct": 0
         },
         {
-          "title": "켄싱턴호텔 평창 뭉쳐야 간다",
-          "period": "2026.12.18 ~ 2027.02.28",
+          "title": "켄싱턴리조트 설악밸리 디어 마이 펫",
+          "period": "2027.01.04 ~ 2027.04.30",
           "discount_pct": 0
         },
         {
@@ -320,29 +320,29 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 119900,
+      "price_min": 117502,
       "price_max": 651638,
-      "promo_count": 729,
+      "promo_count": 730,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 450,
-          "min": 119900,
+          "count": 444,
+          "min": 117502,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
           "ota": "네이버호텔/Booking.com",
-          "count": 201,
+          "count": 218,
           "min": 179900,
           "max": 651638,
           "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 78,
-          "min": 127268,
-          "max": 456318,
+          "count": 68,
+          "min": 124834,
+          "max": 403245,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         }
       ]
