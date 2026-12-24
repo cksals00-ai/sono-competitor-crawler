@@ -1,6 +1,6 @@
 {
   "_instruction": "경쟁사 공식 홈페이지 직접 크롤(B) + 가격 CSV 특가 신호(A). crawl_competitor_promos.py 자동 생성.",
-  "_updated_at": "2026-12-24 08:30:17 KST",
+  "_updated_at": "2026-12-25 08:30:11 KST",
   "_source": "경쟁사 공식 홈페이지 (한화/롯데/신라) + sono 가격 CSV",
   "_auto_collected": true,
   "competitors": [
@@ -103,20 +103,20 @@
       ],
       "price_min": 130340,
       "price_max": 406000,
-      "promo_count": 223,
+      "promo_count": 344,
       "ota_promos": [
         {
           "ota": "네이버호텔/TripBToz",
-          "count": 218,
+          "count": 340,
           "min": 130340,
           "max": 406000,
-          "sample": "❄️겨울 성수기 라스트 미닛❄️디럭스 - [환불불가] 룸온리 "
+          "sample": "❄️겨울 성수기 라스트미닛❄️ 디럭스 - [환불불가] 룸온리 "
         },
         {
           "ota": "네이버호텔/Agoda",
-          "count": 5,
-          "min": 197748,
-          "max": 391544,
+          "count": 4,
+          "min": 198347,
+          "max": 387914,
           "sample": "담톤 디럭스 베드([깜짝특가★])"
         }
       ]
@@ -193,21 +193,21 @@
           "discount_pct": 0
         }
       ],
-      "price_min": 218970,
-      "price_max": 539210,
-      "promo_count": 27,
+      "price_min": 218530,
+      "price_max": 547500,
+      "promo_count": 30,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 17,
+          "count": 19,
           "min": 219900,
-          "max": 525500,
+          "max": 547500,
           "sample": "디럭스 더블 (초강력특가 ★)"
         },
         {
           "ota": "네이버호텔/여기어때",
-          "count": 10,
-          "min": 218970,
+          "count": 11,
+          "min": 218530,
           "max": 539210,
           "sample": "콘도 디럭스 18평 [특가]"
         }
@@ -269,19 +269,43 @@
           "period": "2026-11-19~2026-12-31",
           "discount_pct": 0
         }
+      ],
+      "price_min": 253000,
+      "price_max": 1029023,
+      "promo_count": 132,
+      "ota_promos": [
+        {
+          "ota": "네이버호텔/야놀자",
+          "count": 71,
+          "min": 253000,
+          "max": 969450,
+          "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가"
+        },
+        {
+          "ota": "네이버호텔/네이버비밀특가",
+          "count": 61,
+          "min": 268547,
+          "max": 1029023,
+          "sample": "마운틴콘도 그랜드 디럭스 MGD 라이브특가★초강력특가 [체크인"
+        }
       ]
     },
     {
       "brand": "켄싱턴리조트",
       "region": "south",
-      "title": "2027 Korea Grand Sale",
-      "period": "2026. 12. 23 ~ 2027. 03. 31",
-      "discount_pct": 0,
+      "title": "켄싱턴호텔 평창 [강원지역 페스티벌] 대관령 눈꽃 축제",
+      "period": "2027.01.29 ~ 2027.02.09",
+      "discount_pct": 40,
       "channel": "켄싱턴리조트 공식 홈페이지",
-      "detail": "Welcome to Kensington Hotels & Resorts! 전국 켄싱턴호텔앤리조트에서 즐거운 여행을 경험하세요. · 외 YES, KIDS · 켄싱턴리조트 가평 송어 축제 등 5개",
+      "detail": "객실 1박 + 조식 성인 2인 + 눈꽃 축제 입장권 2매 + 온수풀&사우나 2인 1회 [알펜시아 스키장리프트 40% 할인권 추가 증정] · 외 2027 Korea Grand Sale · YES, KIDS 등 5개",
       "link": "https://www.kensington.co.kr/promotion",
       "campaign_count": 5,
       "campaigns": [
+        {
+          "title": "켄싱턴호텔 평창 [강원지역 페스티벌] 대관령 눈꽃 축제",
+          "period": "2027.01.29 ~ 2027.02.09",
+          "discount_pct": 40
+        },
         {
           "title": "2027 Korea Grand Sale",
           "period": "2026. 12. 23 ~ 2027. 03. 31",
@@ -293,13 +317,8 @@
           "discount_pct": 0
         },
         {
-          "title": "켄싱턴리조트 가평 송어 축제",
-          "period": "2027.01.10 ~ 2027.02.28",
-          "discount_pct": 0
-        },
-        {
-          "title": "켄싱턴리조트 설악밸리 디어 마이 펫",
-          "period": "2027.01.04 ~ 2027.04.30",
+          "title": "켄싱턴호텔 사이판 웰니스 올인클루시브",
+          "period": "2026.12.28 ~ 2027.03.31",
           "discount_pct": 0
         },
         {
@@ -310,27 +329,27 @@
       ],
       "price_min": 117502,
       "price_max": 651638,
-      "promo_count": 657,
+      "promo_count": 690,
       "ota_promos": [
         {
           "ota": "네이버호텔/야놀자",
-          "count": 404,
+          "count": 428,
           "min": 117502,
           "max": 649900,
           "sample": "체크인 시 배정(★단독특가상품★룸온니)"
         },
         {
           "ota": "네이버호텔/Booking.com",
-          "count": 185,
+          "count": 186,
           "min": 179900,
           "max": 651638,
           "sample": "켄싱턴 스튜디오 - 전면 리모델링된 객실"
         },
         {
           "ota": "네이버호텔/네이버비밀특가",
-          "count": 68,
+          "count": 76,
           "min": 127268,
-          "max": 456318,
+          "max": 403245,
           "sample": "체크인 시 배정(★단독특가상품★룸온니) [체크인]15:00 ["
         }
       ]
